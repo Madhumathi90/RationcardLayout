@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ration Card Services Portal Main Page</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #3f51b5;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+}
+
+.login-btn {
+  padding: 8px 18px;
+  background: #3f51b5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  height: calc(80vh - 70px);
+  background: url('rchimg.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: white;
+  max-width: 750px;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  color: #e0e0e0;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 26px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+}
+
+.primary {
+  background: #3f51b5;
+  color: #fff;
+}
+
+.secondary {
+  background: #ffffff;
+  color: #333;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar nav {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    width: 220px;
+    padding: 20px;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  .navbar nav.active {
+    display: flex;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+  }
+}
+/*Eligibility Section */
+/* INFO SECTION */
+.info-section {
+  padding: 60px 20px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.info-section h2 {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.info-section h3 {
+  font-size: 30px;
+  margin: 50px 0 15px;
+}
+.info-section p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #333;
+}
+
+/* APPLY BUTTON */
+.apply-btn-wrapper {
+  text-align: center;
+  margin-top: 60px;
+}
+
+.apply-btn {
+  padding: 14px 32px;
+  font-size: 16px;
+  background: #3f4583;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.apply-btn:hover {
+  background: #2f356b;
+}
+
+/* FOOTER */
+.footer {
+  background: #3f4583;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  }
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .info-section h2 {
+    font-size: 26px;
+  }
+
+  .info-section h3 {
+    font-size: 24px;
+  }
+  .info-section p {
+    font-size: 16px;
+  }
+
+  .footer-links {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-section {
+    padding: 40px 15px;
+  }
+
+  .apply-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+</style>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">G-E-Portal</div>
+
+    <nav id="navMenu">
+      <a href="rationmain.html">Home</a>
+      <a href="rationabout.html">About</a>
+      <a href="rationcontact.html">Contact</a>
+      <button class="login-btn" onclick="openPage('rationlogin.html')">Login</button>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1>Ration Card Services Portal</h1>
+      <p>Apply, track, and manage your ration card online.</p>
+
+      <div class="hero-buttons">
+        <button class="btn primary" onclick="openPage('rationnewuser.html')">Apply for New Ration Card</button>
+        <button class="btn secondary" onclick="openPage('rationtyapp.html')">Check Application Status</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELIGIBILITY SECTION -->
+  <section class="info-section">
+    <div class="container">
+      <h2>Eligibility and Required Documents</h2>
+
+      <p>
+        To be eligible for a ration card, applicants must be residents of the state
+        and not possess any existing ration card. Required documents typically include
+        proof of residence (e.g., Aadhaar card, voter ID), proof of identity
+        (e.g., PAN card, passport), and a recent passport-sized photograph.
+        Specific requirements may vary, so please refer to the detailed guidelines
+        for your region.
+      </p>
+
+      <h3>Contact Us</h3>
+
+      <p>
+        For any queries or assistance, please contact our helpline at
+        <strong>1800-123-4567</strong> or email us at
+        <strong>support@rationcard.gov.in</strong>.
+      </p>
+      <div class="apply-btn-wrapper">
+        <button class="apply-btn" onclick="openPage('rationnewuser.html')">
+          Apply for New Ration Card
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Accessibility</a>
+    </div>
+
+    <p class="copyright">
+      © 2024 Ration Card Services. All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+
+    <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+  <script>
+        function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("active");
+}
+
+function apply() {
+  alert("Redirecting to Apply for New Ration Card page");
+}
+
+function status() {
+  alert("Redirecting to Application Status page");
+}
+
+  </script>
+</body>
+</html>

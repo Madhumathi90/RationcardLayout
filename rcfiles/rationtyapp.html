@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rationcard Track Your Application</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #3f51b5;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+}
+
+.login-btn {
+  padding: 8px 18px;
+  background: #3f51b5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar nav {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    width: 220px;
+    padding: 20px;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  .navbar nav.active {
+    display: flex;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+}
+/* Track Your Application */
+.status-container { max-width: 600px; margin: 2rem auto; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); } h2 { text-align: center; color: #4a90e2; margin-bottom: 1.5rem; } .form-group { margin-bottom: 1rem; } label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: #333; } input[type="text"], input[type="tel"] { width: 100%; padding: 0.7rem; border: 1px solid #ccc; border-radius: 5px; } .btn { display: block; width: 100%; padding: 0.8rem; background: #4a90e2; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 1rem; } .btn:hover { background: #357ab8; } .helpline { margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: #555; } @media (max-width: 500px) { .status-container { padding: 1.5rem; } h2 { font-size: 1.2rem; } }
+
+/*Footer*/
+.footer {
+  background: #3f4583;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  }
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+</style>
+<body>
+      <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">G-E-Portal</div>
+
+    <nav id="navMenu">
+      <a href="rationmain.html">Home</a>
+      <a href="rationabout.html">About</a>
+      <a href="rationcontact.html">Contact</a>
+      <button class="login-btn">Login</button>
+    </nav>
+  </header>
+
+  <!---Track Your Application-->
+  <div class="status-container"> <h2>Track Your Application Status</h2> <div class="form-group"> <label for="appNumber">Application Number</label> <input type="text" id="appNumber" value="UCS20060545875621" readonly> </div> <div class="form-group"> <label for="mobile">Registered Mobile Number</label> <input type="tel" id="mobile" placeholder="Enter your registered mobile number"> </div> <button class="btn" onclick="openPage('rationedtapl.html')">View Status</button> <div class="helpline"> For any queries, please contact our helpline at <strong>1800-123-4567</strong> </div> </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Accessibility</a>
+    </div>
+
+    <p class="copyright">
+      © 2024 Ration Card Services. All rights reserved.
+    </p>
+  </footer>
+</body>
+
+<script> function viewStatus() { const mobile = document.getElementById("mobile").value.trim(); if (!mobile) { alert("Please enter your registered mobile number."); return; } alert("Fetching status for Application Number UCS20060545875621..."); 
+// Here you would typically call an API to fetch the status
+ } </script>
+
+ <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+ </script>
+</html>

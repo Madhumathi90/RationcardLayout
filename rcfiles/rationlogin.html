@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rationcard Login</title>
+</head>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #3f51b5;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+}
+
+.login-btn {
+  padding: 8px 18px;
+  background: #3f51b5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+
+    /* LOGIN BOX */
+.login-container {
+  width: 100%;
+  max-width: 520px;
+  background: transparent;
+  padding: 40px 20px;
+}
+
+.login-container h1 {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 40px;
+  color: #111;
+}
+
+/* FORM */
+.form-group {
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #cdd6e1;
+  outline: none;
+}
+
+input:focus {
+  border-color: #3f4583;
+}
+
+/* FORGOT */
+.forgot {
+  text-align: right;
+  margin-bottom: 25px;
+}
+.forgot a {
+  color: #5576b9;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+/* BUTTON */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  background: #3f4583;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background: #2f356b;
+}
+
+/* REGISTER */
+.register {
+  text-align: center;
+  margin-top: 35px;
+  font-size: 18px;
+}
+
+.register a {
+  color: #5576b9;
+  text-decoration: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .login-container h1 {
+    font-size: 26px;
+  }
+  label {
+    font-size: 16px;
+  }
+
+  .register {
+    font-size: 16px;
+  }
+}
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar nav {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    width: 220px;
+    padding: 20px;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  .navbar nav.active {
+    display: flex;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+}
+
+/* FOOTER */
+.footer {
+  background: #3f4583;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  }
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+</style>
+<body>
+     <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">G-E-Portal</div>
+
+    <nav id="navMenu">
+      <a href="rationmain.html">Home</a>
+      <a href="rationabout.html">About</a>
+      <a href="rationcontact.html">Contact</a>
+      <button class="login-btn">Login</button>
+    </nav>
+  </header>
+
+  <!--Login Section-->
+   <div class="login-container">
+    <h1>Citizen Login</h1>
+
+    <form onsubmit="handleLogin(event)">
+      
+      <div class="form-group">
+        <label>Mobile Number/User ID</label>
+        <input
+          type="text"
+          placeholder="Enter your mobile number or user ID"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Password/OTP</label>
+        <input
+          type="password"
+          placeholder="Enter your password or OTP"
+          required
+        />
+      </div>
+      <div class="forgot">
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn" onclick="openPage('rationappde.html')">Login</button>
+
+      <p class="register">
+        New user? <a href="#">Register</a>
+      </p>
+
+    </form>
+  </div>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Accessibility</a>
+    </div>
+
+    <p class="copyright">
+      © 2024 Ration Card Services. All rights reserved.
+    </p>
+  </footer>
+</body>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+
+<script>
+function handleLogin(event) {
+  event.preventDefault();
+  alert("Login successful (demo)");
+}
+</script>
+</html>

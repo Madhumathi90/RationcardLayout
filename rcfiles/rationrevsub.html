@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ration Card Review & Submit Details</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #3f51b5;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+}
+
+.login-btn {
+  padding: 8px 18px;
+  background: #3f51b5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar nav {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    width: 220px;
+    padding: 20px;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  .navbar nav.active {
+    display: flex;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+}
+/* Review & Submit */
+.form-container { max-width: 800px; margin: 2rem auto; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); } h2 { color: #4a90e2; margin-bottom: 1rem; } h3 { margin-top: 1.5rem; margin-bottom: 0.5rem; color: #333; } .details { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; } .details div { background: #f7f7f7; padding: 0.8rem; border-radius: 5px; } .details strong { display: block; margin-bottom: 0.3rem; color: #555; } .form-group { margin-bottom: 1rem; } label { display: block; margin-bottom: 0.5rem; font-weight: bold; } input[type="text"], input[type="email"], input[type="tel"] { width: 100%; padding: 0.6rem; border: 1px solid #ccc; border-radius: 5px; } .checkbox-group { margin: 1rem 0; } .checkbox-group label { font-weight: normal; display: inline; } .btn-submit { background: #4a90e2; color: #fff; border: none; padding: 0.8rem 1.5rem; border-radius: 5px; cursor: pointer; font-weight: bold; } .btn-submit:hover { background: #357ab8; } @media (max-width: 600px) { .details { grid-template-columns: 1fr; } }
+/* FOOTER */
+.footer {
+  background: #3f4583;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  }
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+</style>
+<body>
+      <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">G-E-Portal</div>
+
+    <nav id="navMenu">
+      <a href="rationmain.html">Home</a>
+      <a href="rationabout.html">About</a>
+      <a href="rationcontact.html">Contact</a>
+      <button class="login-btn">Login</button>
+    </nav>
+  </header>
+  <!--Review & Submit-->
+  <div class="form-container"> <h2>Review & Submit</h2> <h3>Applicant Details</h3> <div class="details"> <div><strong>Full Name:</strong> Sophia Clark</div> <div><strong>Date of Birth:</strong> 15/08/1985</div> <div><strong>Gender:</strong> Female</div> <div><strong>Marital Status:</strong> Married</div> </div> <h3>Family Details</h3> <div class="details"> <div><strong>Father's Name:</strong> Robert Clark</div> <div><strong>Mother's Name:</strong> Emily Clark</div> <div><strong>Spouse's Name:</strong> Ethan Carter</div> </div> <h3>Address Details</h3> <div class="form-group"> <label for="address1">Address Line 1</label> <input type="text" id="address1" value="123 Maple Street"> </div> <div class="form-group"> <label for="address2">Address Line 2</label> <input type="text" id="address2" value="Apt 4B"> </div> <div class="form-group"> <label for="city">City</label> <input type="text" id="city" value="Springfield"> </div> <h3>Contact Details</h3> <div class="form-group"> <label for="mobile">Mobile Number</label> <input type="tel" id="mobile" value="987-654-3210"> </div> <div class="form-group"> <label for="email">Email Address</label> <input type="email" id="email" value="sophia.clark@email.com"> </div> <div class="checkbox-group"> <input type="checkbox" id="confirm"> <label for="confirm">I confirm that all the information provided is accurate and complete to the best of my knowledge.</label> </div> <button class="btn-submit" onclick="openPage('rationack.html')">Submit Application</button> </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Accessibility</a>
+    </div>
+
+    <p class="copyright">
+      © 2024 Ration Card Services. All rights reserved.
+    </p>
+  </footer>
+</body>
+
+
+<script> function submitApplication() { const confirm = document.getElementById("confirm").checked; if (!confirm) { alert("Please confirm that the information is accurate before submitting."); return; } alert("Application submitted successfully!"); } </script>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+</html>
